@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aashil M S — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    :root {
+      --bg: #0f0f17;
+      --panel: #181826;
+      --accent: #8b5cf6;
+      --text: #e4e4e7;
+      --dim: #a1a1aa;
+      --card: #1f1f2f;
+      --border: #2e2e3f;
+      --hover: #9f7aea;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 260px;
+      background: var(--panel);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+      position: fixed;
+      height: 100vh;
+    }
+
+    .sidebar h1 {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    nav a {
+      display: block;
+      color: var(--dim);
+      text-decoration: none;
+      margin: 12px 0;
+      font-size: 16px;
+      transition: 0.3s;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--accent);
+      color: #fff;
+      transform: translateX(6px);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 260px;
+      padding: 60px 50px;
+      flex: 1;
+      transition: 0.3s;
+    }
+
+    section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: var(--hover);
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+
+    .social-link i {
+      font-size: 20px;
+      color: var(--accent);
+      width: 25px;
+      text-align: center;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      background: rgba(139, 92, 246, 0.1);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 800px) {
+      .sidebar {
+        display: none;
+      }
+      .main {
+        margin: 0;
+        padding: 30px;
+      }
+    }
+  </style>
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/4e9b6d6c4e.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h1>Aashil M S</h1>
+      <nav>
+        <a href="#about" class="active">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#extra">Extra</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer">© <span id="year"></span> Aashil M S</div>
+  </div>
+
+  <div class="main">
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        I’m a passionate <span class="highlight">Computer Science and Engineering undergraduate</span> who enjoys crafting digital experiences that blend functionality and aesthetics. As a <span class="highlight">Web Developer</span> and <span class="highlight">UI/UX Designer</span>, I focus on building responsive, interactive, and user-centered applications. My knowledge of backend development helps me create complete, well-rounded web solutions.
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid">
+        <div class="card"><h3>Government Engineering College Wayanad</h3><p>B.Tech in Computer Science and Engineering<br>CGPA: 6.14</p></div>
+        <div class="card"><h3>GHSS Peringottukara</h3><p>Higher Secondary</p></div>
+        <div class="card"><h3>GFHSS Nattika</h3><p>Secondary Education</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card"><h3>Programming</h3><p>C, Python</p></div>
+        <div class="card"><h3>Web Development</h3><p>HTML, CSS, JavaScript</p></div>
+        <div class="card"><h3>App Development</h3><p>Flutter</p></div>
+        <div class="card"><h3>Soft Skills</h3><p>Decision Making, Creative Thinking</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="card">
+        <h3>Clinical Management System</h3>
+        <p>A Python-based hospital management system designed to automate patient data, doctor details, appointments, and billing for efficient clinical workflow.</p>
+      </div>
+      <div class="card">
+        <h3>WhatsApp UI Clone</h3>
+        <p>Built using Flutter to recreate WhatsApp’s tabbed interface (Chats, Status, Calls) with interactive elements and responsive layouts.</p>
+      </div>
+    </section>
+
+    <section id="extra">
+      <h2>Extra Curricular</h2>
+      <div class="card"><h3>NSS Volunteer</h3><p>Actively participated in social and community programs through NSS.</p></div>
+    </section>
+
+    <section id="hobbies">
+      <h2>Hobbies</h2>
+      <div class="grid">
+        <div class="card"><h3>Travelling</h3></div>
+        <div class="card"><h3>Creative Designing</h3></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="grid">
+        <div class="card"><h3>Name</h3><p>Aashil M S</p></div>
+        <div class="card"><h3>Location</h3><p>Thripprayar, Thrissur</p></div>
+        <div class="card"><h3>Email</h3><p><a href="mailto:aashilsudhan9563@gmail.com">aashilsudhan9563@gmail.com</a></p></div>
+        <div class="card">
+          <h3>Social Profiles</h3>
+          <div class="social-links">
+            <a class="social-link" href="https://github.com/aashilms" target="_blank">
+              <i class="fab fa-github"></i> github.com/aashilms
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/aashil-ms" target="_blank">
+              <i class="fab fa-linkedin"></i> linkedin.com/in/aashil-ms
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const links = document.querySelectorAll("nav a");
+    window.addEventListener("scroll", () => {
+      let fromTop = window.scrollY + 100;
+      links.forEach(link => {
+        const section = document.querySelector(link.hash);
+        if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
